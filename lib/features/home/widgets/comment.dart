@@ -1,4 +1,6 @@
 
+import 'package:coding_tip/app_importer.dart';
+import 'package:coding_tip/common/styles/gradient_style.dart';
 import 'package:flutter/material.dart';
 
 Widget commentBottomSheet(context){
@@ -8,8 +10,8 @@ Widget commentBottomSheet(context){
       onTap: () => FocusScope.of(context).unfocus(),
       child: Container(
         decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+            gradient: appGradient,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(xLargeBorderRadius)),
         ),
         child: SafeArea(
           top: false,
@@ -26,17 +28,17 @@ Widget commentBottomSheet(context){
                 Container(
                   height: 4,
                   width: 40,
-                  margin: const EdgeInsets.symmetric(vertical: 8),
+                  margin: const EdgeInsets.symmetric(vertical: mediumMargin),
                   decoration: BoxDecoration(
-                    color: Colors.grey[600],
-                    borderRadius: BorderRadius.circular(2),
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(smallBorderRadius),
                   ),
                 ),
 
                 // Comments list
                 Expanded(
                   child: ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: mediumPadding),
                     itemCount: 15, // Replace with your comments length
                     itemBuilder: (context, index) {
                       return ListTile(
@@ -51,7 +53,7 @@ Widget commentBottomSheet(context){
                         ),
                         subtitle: Text(
                           'This is comment $index',
-                          style: const TextStyle(color: Colors.grey),
+                          style: const TextStyle(color: Colors.white70),
                         ),
                       );
                     },
@@ -62,37 +64,31 @@ Widget commentBottomSheet(context){
 
                 // Comment input field
                 Padding(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.all(mediumPadding),
                   child: Row(
                     children: [
-                      const CircleAvatar(
-                        backgroundImage: NetworkImage(
-                          'https://i.pravatar.cc/150?img=1',
-                        ),
-                      ),
-                      const SizedBox(width: 8),
                       Expanded(
                         child: Container(
                           decoration: BoxDecoration(
-                            color: Colors.grey[850],
-                            borderRadius: BorderRadius.circular(30),
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(xLargeBorderRadius),
                           ),
                           child: TextField(
-                            style: const TextStyle(color: Colors.white),
+                            style: const TextStyle(color: darkRed),
                             decoration: const InputDecoration(
                               hintText: 'Add a comment...',
-                              hintStyle: TextStyle(color: Colors.grey),
+                              hintStyle: TextStyle(color: lightRed),
                               border: InputBorder.none,
                               contentPadding: EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 10,
+                                horizontal: largePadding,
+                                vertical: mediumPadding,
                               ),
                             ),
                           ),
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.send, color: Colors.blue),
+                        icon: const Icon(Icons.send, color: Colors.white),
                         onPressed: () {
                           // TODO: handle send
                         },

@@ -11,7 +11,9 @@ const String logout = "Logout";
 const String notification = "Notification";
 const String email = "Email";
 const String password = "Password";
-// const String login = "Login";
+const String confirmPassword = "Confirm Password";
+const String create = "Create Your";
+const String account = "Account";
 const String register = "Register";
 const String google = "Google";
 
@@ -24,9 +26,12 @@ const String signup = "Sign Up";
 const String socialLogin = "Login with Social Media";
 const String googleLogin = "Sign in with Google";
 
+const String name = "name";
 const String hello = "Hello";
 const String signInText = "Sign in!";
 const String forgotPassword = "Forgot password?";
 const String dontHaveAccount = "Don’t have account? ";
 const String haveAccount = "Already have account? ";
+
+
 

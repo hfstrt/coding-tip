@@ -1,13 +1,5 @@
-
-
+import 'package:coding_tip/app_importer.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:coding_tip/common/styles/text_styles.dart';
-import 'package:coding_tip/data/strings.dart';
-import '../../routes/app_routes.dart';
-import '../../utils/colors.dart';
-import '../../common/widgets/custom/custom_widget.dart';
-import '../sign_up/sign_up_screen.dart';
 
 
 class SignInScreen extends StatelessWidget with CustomWidget {
@@ -20,22 +12,19 @@ class SignInScreen extends StatelessWidget with CustomWidget {
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [darkRed, lightRed],
-            begin: Alignment.bottomLeft,
-            end: Alignment.bottomRight,
-          ),
+          gradient: appGradient,
         ),
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(xLargePadding),
             child: Container(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(xLargePadding),
               width: size.width * 0.85,
-              height: size.height * 0.70,
+              height: size.height * 0.55,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(25),
+                borderRadius: BorderRadius.circular(xxLargeBorderRadius),
                 boxShadow: const [
                   BoxShadow(
                     color: Colors.black12,
@@ -46,14 +35,15 @@ class SignInScreen extends StatelessWidget with CustomWidget {
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(hello, style: headingBold),
                   Text(signInText, style: headingBold),
-                  const SizedBox(height: 50),
+                  gapHH,
 
-                  appTextField(label: "Email"),
-                  const SizedBox(height: 15),
-                  appTextField(label: "Password", isPassword: true),
+                  appTextField(label: email),
+                  gapH,
+                  appTextField(label: password, isPassword: true),
 
                   Align(
                     alignment: Alignment.centerRight,
@@ -63,24 +53,24 @@ class SignInScreen extends StatelessWidget with CustomWidget {
                     ),
                   ),
 
-                  const SizedBox(height: 158),
+                  gapHH,
 
                   appButton(
-                    text: "SIGN IN",
+                    text: login.toUpperCase(),
                     onPressed: () {
                       Get.toNamed(AppRoutes.home);
                     },
                   ),
-                  const SizedBox(height: 15),
+                  gapH,
 
                   Center(
                     child: GestureDetector(
-                      onTap: () => Get.to(() => const SignupScreen()),
+                      onTap: () => Get.toNamed(AppRoutes.signup),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(dontHaveAccount, style: secondaryLinkText),
-                          Text("Sign up", style: linkText),
+                          Text(signup, style: linkText),
                         ],
                       ),
                     ),

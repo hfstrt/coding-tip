@@ -17,7 +17,7 @@ class ProfileScreen extends StatelessWidget {
         onPressed: () {
           // TODO: Add your new post action here
         },
-        backgroundColor: Colors.blue,
+        backgroundColor: darkRed,
         elevation: 0,
         child: const Icon(Icons.add, size: 28, color: Colors.white),
       ),
@@ -28,7 +28,7 @@ class ProfileScreen extends StatelessWidget {
           // ---------------- Profile Header ----------------
           Container(
             height: 170 + statusBarHeight,
-            color: Colors.blue,
+            decoration: const BoxDecoration(gradient: appGradient),
             padding: EdgeInsets.only(
               top: statusBarHeight + largePadding,
               right: largePadding,
@@ -80,7 +80,7 @@ class ProfileScreen extends StatelessWidget {
                             filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                             child: Container(
                               height: 40,
-                              width: 120,
+                              width: 115,
                               decoration: BoxDecoration(
                                 color: Colors.black.withValues(alpha: 0.3),
                                 borderRadius: const BorderRadius.vertical(
@@ -147,7 +147,10 @@ class ProfileScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          _buildStat(controller.posts.length.toString(), "Posts"),
+                          _buildStat(
+                            controller.posts.length.toString(),
+                            "Posts",
+                          ),
                           _buildStat("0", "Followers"),
                           _buildStat("0", "Following"),
                         ],
@@ -162,54 +165,103 @@ class ProfileScreen extends StatelessWidget {
 
           // ---------------- Posts Section ----------------
           Expanded(
-            child: controller.posts.isEmpty
-                ? Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(
-                          Icons.photo_library_outlined,
-                          size: 80,
-                          color: Colors.grey,
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          "No posts yet",
-                          style: largeText.copyWith(color: Colors.grey),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          "Create a new post to get started",
-                          style: mediumText.copyWith(color: Colors.grey),
-                        ),
-                      ],
+            child:
+                controller.posts.isEmpty
+                    ? Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(
+                            Icons.photo_library_outlined,
+                            size: 80,
+                            color: Colors.grey,
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            "No posts yet",
+                            style: largeText.copyWith(color: Colors.grey),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            "Create a new post to get started",
+                            style: mediumText.copyWith(color: Colors.grey),
+                          ),
+                        ],
+                      ),
+                    )
+                    : GridView.builder(
+                      padding: const EdgeInsets.all(mediumPadding),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            mainAxisSpacing: mediumPadding,
+                            crossAxisSpacing: mediumPadding,
+                            childAspectRatio: 0.6,
+                          ),
+                      itemCount: controller.posts.length,
+                      itemBuilder: (context, index) {
+                        return Stack(
+                          children: [
+                            Container(
+                              constraints: const BoxConstraints(minHeight: 150),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(
+                                  smallBorderRadius,
+                                ),
+                                image: DecorationImage(
+                                  image: NetworkImage(controller.posts[index]),
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
+                            Positioned(
+                              bottom: 2,
+                              left: 0,
+                              right: 0,
+                              child: Container(
+                                height: 30,
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withValues(alpha: 0.3),
+
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    gapSmW,
+                                    Icon(
+                                      Icons.remove_red_eye,
+                                      color: Colors.white70,
+                                      size: smallIconSize,
+                                    ),
+
+                                    Text(
+                                      "100k",
+                                      style: smallBoldText.copyWith(
+                                        color: Colors.white70,
+                                      ),
+                                    ),
+                                    Spacer(),
+                                    Icon(
+                                      Icons.thumb_up_alt,
+                                      color: Colors.white70,
+                                      size: smallIconSize,
+                                    ),
+
+                                    Text(
+                                      "100k",
+                                      style: smallBoldText.copyWith(
+                                        color: Colors.white70,
+                                      ),
+                                    ),
+                                    gapSmW,
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
+                      },
                     ),
-                  )
-                : GridView.builder(
-                    padding: const EdgeInsets.all(mediumPadding),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 3,
-                          mainAxisSpacing: mediumPadding,
-                          crossAxisSpacing: mediumPadding,
-                          childAspectRatio: 0.6,
-                        ),
-                    itemCount: controller.posts.length,
-                    itemBuilder: (context, index) {
-                      return Container(
-                        constraints: const BoxConstraints(minHeight: 150),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(
-                            smallBorderRadius,
-                          ),
-                          image: DecorationImage(
-                            image: NetworkImage(controller.posts[index]),
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      );
-                    },
-                  ),
           ),
         ],
       ),

@@ -1,4 +1,5 @@
 
+import 'package:coding_tip/common/styles/gradient_style.dart';
 import 'package:flutter/material.dart';
 
 class FullScreenImage extends StatelessWidget {
@@ -11,7 +12,7 @@ class FullScreenImage extends StatelessWidget {
       height: 500,
       width: double.infinity,
       alignment: Alignment.center,
-      color: Colors.white,
+      decoration: const BoxDecoration(gradient: appGradient),
       child: Hero(
         tag: imageUrl, // optional hero animation
         child: InteractiveViewer(
