@@ -4,6 +4,7 @@ import 'package:coding_tip/features/home/widgets/comment.dart';
 import 'package:coding_tip/features/home/widgets/icon_button.dart';
 import 'package:flutter/material.dart';
 
+
 class BottomRightButtons extends StatelessWidget {
   const BottomRightButtons({super.key});
 
@@ -45,7 +46,7 @@ class BottomRightButtons extends StatelessWidget {
             icon: Icons.person_pin,
             text: profile,
             onPressed: () {
-              snackBarMessage("profile");
+              Get.toNamed(AppRoutes.profile);
             },
           ),
           gapH,
