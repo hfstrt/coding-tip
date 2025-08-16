@@ -3,7 +3,7 @@
 import 'package:coding_tip/app_importer.dart';
 import 'package:flutter/material.dart';
 import '../../utils/colors.dart';
-import '../home/widgets/custom/custom_widget.dart';
+import '../../common/widgets/custom/custom_widget.dart';
 import '../sign_in/sign_in_screen.dart';
 
 class SignupScreen extends StatelessWidget with CustomWidget {

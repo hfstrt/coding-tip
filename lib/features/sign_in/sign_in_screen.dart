@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:coding_tip/common/styles/text_styles.dart';
 import 'package:coding_tip/data/strings.dart';
+import '../../routes/app_routes.dart';
 import '../../utils/colors.dart';
-import '../home/widgets/custom/custom_widget.dart';
+import '../../common/widgets/custom/custom_widget.dart';
 import '../sign_up/sign_up_screen.dart';
 
 
@@ -66,7 +67,9 @@ class SignInScreen extends StatelessWidget with CustomWidget {
 
                   appButton(
                     text: "SIGN IN",
-                    onPressed: () {},
+                    onPressed: () {
+                      Get.toNamed(AppRoutes.home);
+                    },
                   ),
                   const SizedBox(height: 15),
 

@@ -25,8 +25,7 @@ class WelcomeScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset("assets/images/logo.png",
-                height: size.height * 0.2, width: size.width * 0.4),
+            Image.asset("assets/images/logo.png", height: size.height * 0.2, width: size.width * 0.4),
             const SizedBox(height: 15),
 
             const Text(
@@ -48,7 +47,7 @@ class WelcomeScreen extends StatelessWidget {
 
             _buildButton(
               text: login,
-              onTap: () => Get.to(() => const SignInScreen()),
+              onTap: () => Get.toNamed(AppRoutes.signin),
               background: Colors.white,
               foreground: darkRed,
             ),
@@ -56,7 +55,7 @@ class WelcomeScreen extends StatelessWidget {
 
             _buildButton(
               text: signup,
-              onTap: () => Get.to(() => const SignupScreen()),
+              onTap: () => Get.toNamed(AppRoutes.signup),
               background: lightRed,
               foreground: Colors.white,
             ),
