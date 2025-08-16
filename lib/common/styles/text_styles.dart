@@ -49,3 +49,27 @@ const TextStyle xLargeBoldText = TextStyle(
   fontSize: xLargeTextSize,
   fontWeight: FontWeight.bold,
 );
+
+
+//..
+const TextStyle headingBold = TextStyle(
+  fontSize: 24,
+  fontWeight: FontWeight.bold,
+  color: Color(0xFF6E0338),
+);
+
+const TextStyle normalText = TextStyle(
+  fontSize: mediumTextSize,
+  fontWeight: FontWeight.normal,
+);
+
+const TextStyle linkText = TextStyle(
+  fontSize: mediumTextSize,
+  fontWeight: FontWeight.bold,
+  color: Color(0xFF6E0338),
+);
+
+const TextStyle secondaryLinkText = TextStyle(
+  fontSize: mediumTextSize,
+  color: Color(0xFF10298E),
+);

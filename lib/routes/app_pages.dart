@@ -1,18 +1,31 @@
 import 'package:coding_tip/app_importer.dart';
 import 'package:coding_tip/features/home/screen/home.dart';
 import 'package:coding_tip/features/profile/screen/profile_screen.dart';
+import 'package:coding_tip/features/sign_in/sign_in_screen.dart';
+import 'package:coding_tip/features/sign_up/sign_up_screen.dart';
+import 'package:coding_tip/features/splash/welcome_screen.dart';
 
 class AppRoutePages {
   static var getPages = [
     GetPage(
       name: AppRoutes.start,
-      page: () => HomeScreen(),
+      page: () => WelcomeScreen(),
       transition: Transition.noTransition,
+    ),
+    GetPage(
+      name: AppRoutes.signup,
+      page: () => SignupScreen(),
+      transition: Transition.size,
+    ),
+    GetPage(
+      name: AppRoutes.signin,
+      page: () => SignInScreen(),
+      transition: Transition.size,
     ),
     GetPage(
       name: AppRoutes.home,
       page: () => HomeScreen(),
-      transition: Transition.noTransition,
+      transition: Transition.size,
     ),
     GetPage(
       name: AppRoutes.profile,
