@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="coding_tip"
+        android:label="SnapZo"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
