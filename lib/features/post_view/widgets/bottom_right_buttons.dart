@@ -1,7 +1,7 @@
 import 'package:coding_tip/app_importer.dart';
-import 'package:coding_tip/features/home/controller/home_controller.dart';
-import 'package:coding_tip/features/home/widgets/comment.dart';
-import 'package:coding_tip/features/home/widgets/icon_button.dart';
+import 'package:coding_tip/features/post_view/controller/post_view_controller.dart';
+import 'package:coding_tip/features/post_view/widgets/comment.dart';
+import 'package:coding_tip/features/post_view/widgets/icon_button.dart';
 import 'package:flutter/material.dart';
 
 
@@ -10,7 +10,7 @@ class BottomRightButtons extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final HomeController controller = HomeController.instance;
+    final PostViewController controller = PostViewController.instance;
 
     return Positioned(
       bottom: 0,
@@ -46,7 +46,7 @@ class BottomRightButtons extends StatelessWidget {
             icon: Icons.person_pin,
             text: profile,
             onPressed: () {
-              Get.toNamed(AppRoutes.profile);
+              Get.toNamed(AppRoutes.userProfile);
             },
           ),
           gapH,

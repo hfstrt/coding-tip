@@ -1,38 +1,67 @@
 import 'package:coding_tip/features/home/controller/home_controller.dart';
-import 'package:coding_tip/features/home/widgets/bottom_right_buttons.dart';
 import 'package:flutter/material.dart';
-import 'package:tiktoklikescroller/tiktoklikescroller.dart';
 import 'package:coding_tip/app_importer.dart';
+import 'package:get/get.dart';
+
 
 class HomeScreen extends StatelessWidget {
-  HomeScreen({super.key});
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final HomeController controller = HomeController.instance;
-
-    return Scaffold(
-      body: TikTokStyleFullPageScroller(
-        contentSize: 20,
-        swipePositionThreshold: 0.2,
-        swipeVelocityThreshold: 2000,
-        animationDuration: const Duration(milliseconds: 200),
-        controller: controller.tikTokScrollController,
-        builder: (BuildContext context, int index) {
-          return Stack(
+    return GetX<HomeController>(
+      builder: (c) {
+        return Scaffold(
+          appBar: c.selectedIndex.value != 0 ? null : AppBar(
+          backgroundColor: darkRed,
+          title: Row(
             children: [
-              Container(
-                color: Colors.white,
-                alignment: Alignment.center,
-                child: Text(
-                  'Page: $index',style: xLargeBoldText.copyWith(color: darkRed),
+              InkWell(
+                onTap: () => Get.toNamed(AppRoutes.myProfile),
+                child: const CircleAvatar(
+                  radius: 22,
+                  backgroundImage: NetworkImage(myImage),
                 ),
               ),
-              BottomRightButtons(),
+              gapSmW,
+              RichText(
+                text: TextSpan(
+                  children: [
+                    TextSpan(text: "Hi, ", style: xLargeBoldText),
+                    TextSpan(text: "User", style: xLargeText),
+                  ],
+                ),
+              ),
             ],
-          );
-        },
-      ),
+          ),
+          actions: [
+            IconButton(
+              icon: const Icon(
+                Icons.notifications,
+                color: Colors.white,
+                size: largeIconSize,
+              ),
+              onPressed: () {
+                debugPrint("Notification clicked");
+              },
+            ),
+            gapW,
+          ],
+        ),
+          body: c.pages.value[c.selectedIndex.value],
+          bottomNavigationBar: BottomNavigationBar(
+            selectedItemColor: darkRed,
+            unselectedItemColor: Colors.grey,
+            currentIndex: c.selectedIndex.value,
+            onTap: (i) => c.selectedIndex.value = i,
+            items: const [
+              BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+              BottomNavigationBarItem(icon: Icon(Icons.pages), label: "Post"),
+              BottomNavigationBarItem(icon: Icon(Icons.settings), label: "Settings"),
+            ],
+          ),
+        );
+      },
     );
   }
 }
