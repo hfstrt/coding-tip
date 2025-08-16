@@ -15,6 +15,8 @@ const String password = "Password";
 const String register = "Register";
 const String google = "Google";
 
+const String userImage = "https://images.pexels.com/photos/6345317/pexels-photo-6345317.jpeg?_gl=1*1l369a*_ga*MTU1MjIzODgxLjE3NTMwNzkyNzg.*_ga_8JE65Q40S6*czE3NTUzMjQ1NjUkbzIkZzEkdDE3NTUzMjQ2MDEkajI0JGwwJGgw";
+const String myImage = "https://media.licdn.com/dms/image/v2/D4D03AQEPwVzjXc79NA/profile-displayphoto-crop_800_800/B4DZiadDFkHsAQ-/0/1754937976662?e=1758153600&v=beta&t=Zlm8-1BbcwgF3S7Sm-YAIZYudztkkc_9zDm5LVUm1Lc";
 const String appName = "SnapZo";
 const String tagline = "Connect with friends & the world";
 const String login = "Sign In";
