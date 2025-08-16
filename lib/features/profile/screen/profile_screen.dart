@@ -1,15 +1,15 @@
 import 'dart:ui';
+import 'package:coding_tip/features/profile/controller/profile_controller.dart';
+import 'package:coding_tip/features/profile/widgets/full_screen_image.dart';
 import 'package:flutter/material.dart';
 import 'package:coding_tip/app_importer.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
-  // Dummy post list (replace with your fetched posts)
-  final List<String> posts = const []; // put some image URLs here for testing
-
   @override
   Widget build(BuildContext context) {
+    ProfileController controller = ProfileController.instance;
     final double statusBarHeight = MediaQuery.of(context).padding.top;
 
     return Scaffold(
@@ -44,16 +44,27 @@ class ProfileScreen extends StatelessWidget {
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
-                      // Profile Image
-                      Container(
-                        height: 120,
-                        width: 120,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white,
-                          image: DecorationImage(
-                            image: NetworkImage(myImage),
-                            fit: BoxFit.cover,
+                      GestureDetector(
+                        onTap: () {
+                          Get.dialog(
+                            Center(
+                              child: SizedBox(
+                                height: 500,
+                                child: FullScreenImage(imageUrl: userImage),
+                              ),
+                            ),
+                          );
+                        },
+                        child: Container(
+                          height: 120,
+                          width: 120,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.white,
+                            image: DecorationImage(
+                              image: NetworkImage(userImage),
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         ),
                       ),
@@ -106,15 +117,19 @@ class ProfileScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("Coding Tip", style: xLargeBoldText.copyWith(
-                        color: Colors.white,
-                      )),
-                      Text("flutterDevelper@codingtip", style: mediumText.copyWith(
-                        color: Colors.white,
-                      )),
+                      Text(
+                        "Coding Tip",
+                        style: xLargeBoldText.copyWith(color: Colors.white),
+                      ),
+                      Text(
+                        "flutterDevelper@codingtip",
+                        style: mediumText.copyWith(color: Colors.white),
+                      ),
                       Container(
                         margin: const EdgeInsets.only(
-                            top: mediumMargin, bottom: mediumMargin),
+                          top: mediumMargin,
+                          bottom: mediumMargin,
+                        ),
                         padding: const EdgeInsets.symmetric(
                           horizontal: largePadding,
                           vertical: mediumPadding,
@@ -122,7 +137,9 @@ class ProfileScreen extends StatelessWidget {
                         constraints: const BoxConstraints(minWidth: 200),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius: BorderRadius.circular(smallBorderRadius),
+                          borderRadius: BorderRadius.circular(
+                            smallBorderRadius,
+                          ),
                         ),
                         alignment: Alignment.center,
                         child: Text("Follow", style: mediumText),
@@ -130,7 +147,7 @@ class ProfileScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          _buildStat(posts.length.toString(), "Posts"),
+                          _buildStat(controller.posts.length.toString(), "Posts"),
                           _buildStat("0", "Followers"),
                           _buildStat("0", "Following"),
                         ],
@@ -145,48 +162,54 @@ class ProfileScreen extends StatelessWidget {
 
           // ---------------- Posts Section ----------------
           Expanded(
-            child: posts.isEmpty
+            child: controller.posts.isEmpty
                 ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.photo_library_outlined,
-                      size: 80, color: Colors.grey),
-                  const SizedBox(height: 12),
-                  Text(
-                    "No posts yet",
-                    style: largeText.copyWith(color: Colors.grey),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    "Create a new post to get started",
-                    style: mediumText.copyWith(color: Colors.grey),
-                  ),
-                ],
-              ),
-            )
-                :  GridView.builder(
-              padding: const EdgeInsets.all(mediumPadding),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 3,
-                mainAxisSpacing: mediumPadding,
-                crossAxisSpacing: mediumPadding,
-                childAspectRatio: 0.6,
-              ),
-              itemCount: posts.length,
-              itemBuilder: (context, index) {
-                return Container(
-                  constraints: const BoxConstraints(minHeight: 150),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(smallBorderRadius),
-                    image: DecorationImage(
-                      image: NetworkImage(posts[index]),
-                      fit: BoxFit.cover,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(
+                          Icons.photo_library_outlined,
+                          size: 80,
+                          color: Colors.grey,
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          "No posts yet",
+                          style: largeText.copyWith(color: Colors.grey),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          "Create a new post to get started",
+                          style: mediumText.copyWith(color: Colors.grey),
+                        ),
+                      ],
                     ),
+                  )
+                : GridView.builder(
+                    padding: const EdgeInsets.all(mediumPadding),
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3,
+                          mainAxisSpacing: mediumPadding,
+                          crossAxisSpacing: mediumPadding,
+                          childAspectRatio: 0.6,
+                        ),
+                    itemCount: controller.posts.length,
+                    itemBuilder: (context, index) {
+                      return Container(
+                        constraints: const BoxConstraints(minHeight: 150),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(
+                            smallBorderRadius,
+                          ),
+                          image: DecorationImage(
+                            image: NetworkImage(controller.posts[index]),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
           ),
         ],
       ),
@@ -196,12 +219,8 @@ class ProfileScreen extends StatelessWidget {
   Widget _buildStat(String count, String label) {
     return Column(
       children: [
-        Text(count, style: xLargeBoldText.copyWith(
-          color: Colors.white,
-        )),
-        Text(label, style: mediumText.copyWith(
-          color: Colors.white,
-        )),
+        Text(count, style: xLargeBoldText.copyWith(color: Colors.white)),
+        Text(label, style: mediumText.copyWith(color: Colors.white)),
       ],
     );
   }
