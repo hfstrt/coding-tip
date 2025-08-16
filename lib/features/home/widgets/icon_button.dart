@@ -14,8 +14,8 @@ class CustomIconButton extends StatelessWidget {
       onTap: onPressed,
       child: Column(
         children: [
-          Icon(icon,size: largeIconSize,),
-          Text(text, style: mediumText),
+          Icon(icon,size: largeIconSize,color: darkRed,),
+          Text(text, style: mediumText.copyWith(color: lightRed)),
         ],
       ),
     );

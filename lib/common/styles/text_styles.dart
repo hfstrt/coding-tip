@@ -50,6 +50,18 @@ const TextStyle xLargeBoldText = TextStyle(
   fontWeight: FontWeight.bold,
 );
 
+//xxlarge text style
+const TextStyle xxLargeText = TextStyle(
+  fontSize: xxLargeTextSize,
+  fontWeight: FontWeight.normal,
+);
+
+//xxlarge bold text style
+const TextStyle xxLargeBoldText = TextStyle(
+  fontSize: xxLargeTextSize,
+  fontWeight: FontWeight.bold,
+
+);
 
 //..
 const TextStyle headingBold = TextStyle(

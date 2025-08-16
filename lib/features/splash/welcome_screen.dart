@@ -1,9 +1,5 @@
-
 import 'package:coding_tip/app_importer.dart';
 import 'package:flutter/material.dart';
-import '../../utils/colors.dart';
-import '../sign_in/sign_in_screen.dart';
-import '../sign_up/sign_up_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -15,43 +11,22 @@ class WelcomeScreen extends StatelessWidget {
     return Scaffold(
       body: Container(
         width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [darkRed, lightRed],
-            begin: Alignment.bottomLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
+        decoration: const BoxDecoration(gradient: appGradient),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset("assets/images/logo.png", height: size.height * 0.2, width: size.width * 0.4),
-            const SizedBox(height: 15),
-
-            const Text(
-              appName,
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-                letterSpacing: 1.5,
-              ),
-            ),
-            const SizedBox(height: 10),
-
-            const Text(
-              tagline,
-              style: TextStyle(color: Colors.white70, fontSize: 16),
-            ),
-            const SizedBox(height: 40),
-
+            Image.asset("assets/images/logo.png", width: size.width * 0.4),
+            Text(appName, style: xxLargeBoldText.copyWith(color: Colors.white)),
+            gapSmH,
+            Text(tagline, style: mediumText.copyWith(color: Colors.white70)),
+            gapHH,
             _buildButton(
               text: login,
               onTap: () => Get.toNamed(AppRoutes.signin),
               background: Colors.white,
               foreground: darkRed,
             ),
-            const SizedBox(height: 15),
+            gapH,
 
             _buildButton(
               text: signup,
@@ -59,12 +34,9 @@ class WelcomeScreen extends StatelessWidget {
               background: lightRed,
               foreground: Colors.white,
             ),
-            const SizedBox(height: 30),
-
-            const Text(socialLogin,
-                style: TextStyle(color: Colors.white70, fontSize: 14)),
-            const SizedBox(height: 10),
-
+            gapHH,
+            Text(socialLogin, style: mediumText.copyWith(color: Colors.white70),),
+            gapSmH,
             _buildButton(
               text: googleLogin,
               onTap: () {},
@@ -92,16 +64,16 @@ class WelcomeScreen extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: background,
           foregroundColor: foreground,
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
-          padding: const EdgeInsets.symmetric(vertical: 14),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(xxLargeBorderRadius),
+          ),
+          padding: const EdgeInsets.symmetric(vertical: xLargePadding),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (icon != null)
-              Image.asset(icon, height: 22, width: 22),
-            if (icon != null) const SizedBox(width: 10),
+            if (icon != null) Image.asset(icon, height: 22, width: 22),
+            if (icon != null) gapW,
             Text(text),
           ],
         ),

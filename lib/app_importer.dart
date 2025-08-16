@@ -8,11 +8,16 @@ export 'package:get/get.dart';
 export 'package:coding_tip/data/strings.dart';
 export 'package:coding_tip/common/styles/text_styles.dart';
 export 'package:coding_tip/common/widgets/gap/gap.dart';
+export 'package:coding_tip/common/styles/gradient_style.dart';
+export 'package:coding_tip/common/widgets/custom/custom_widget.dart';
+
+
 
 
 //utils imports
 export 'package:coding_tip/utils/sizes.dart';
 export 'package:coding_tip/utils/screen_message.dart';
+export 'Package:coding_tip/utils/colors.dart';
 
 
 //routes imports

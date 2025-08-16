@@ -4,6 +4,7 @@ const smallTextSize = 12.0;
 const mediumTextSize = 14.0;
 const largeTextSize = 16.0;
 const xLargeTextSize = 20.0;
+const xxLargeTextSize = 32.0;
 
 // padding sizes
 const smallPadding = 4.0;
@@ -22,6 +23,7 @@ const smallBorderRadius = 4.0;
 const mediumBorderRadius = 8.0;
 const largeBorderRadius = 12.0;
 const xLargeBorderRadius = 16.0;
+const xxLargeBorderRadius = 30.0;
 
 // icon sizes
 const smallIconSize = 16.0;

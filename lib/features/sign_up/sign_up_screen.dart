@@ -1,10 +1,5 @@
-
-
 import 'package:coding_tip/app_importer.dart';
 import 'package:flutter/material.dart';
-import '../../utils/colors.dart';
-import '../../common/widgets/custom/custom_widget.dart';
-import '../sign_in/sign_in_screen.dart';
 
 class SignupScreen extends StatelessWidget with CustomWidget {
   const SignupScreen({super.key});
@@ -15,23 +10,18 @@ class SignupScreen extends StatelessWidget with CustomWidget {
 
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [darkRed, lightRed],
-            begin: Alignment.bottomLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
+        decoration: const BoxDecoration(gradient: appGradient),
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(xLargePadding),
             child: Container(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(xLargePadding),
               width: size.width * 0.85,
-              height: size.height * 0.70,
+              height: size.height * 0.60,
+              alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(25),
+                borderRadius: BorderRadius.circular(xxLargeBorderRadius),
                 boxShadow: const [
                   BoxShadow(
                     color: Colors.black12,
@@ -42,35 +32,29 @@ class SignupScreen extends StatelessWidget with CustomWidget {
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text("Create Your", style: headingBold),
-                  Text("Account", style: headingBold),
-                  const SizedBox(height: 35),
-
-                  appTextField(label: "Name"),
-                  const SizedBox(height: 15),
-                  appTextField(label: "Email"),
-                  const SizedBox(height: 15),
-                  appTextField(label: "Password", isPassword: true),
-                  const SizedBox(height: 15),
-                  appTextField(label: "Confirm Password", isPassword: true),
-
-                  const SizedBox(height: 90),
-
-                  appButton(
-                    text: "SIGN UP",
-                    onPressed: () {},
-                  ),
-                  const SizedBox(height: 15),
-
+                  Text(create, style: headingBold),
+                  Text(account, style: headingBold),
+                  gapHH,
+                  appTextField(label: name),
+                  gapH,
+                  appTextField(label: email),
+                  gapH,
+                  appTextField(label: password, isPassword: true),
+                  gapH,
+                  appTextField(label: confirmPassword, isPassword: true),
+                  gapHH,
+                  appButton(text: signup.toUpperCase(), onPressed: () {}),
+                  gapH,
                   Center(
                     child: GestureDetector(
-                      onTap: () => Get.to(() => const SignInScreen()),
+                      onTap: () => Get.toNamed(AppRoutes.signin),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(haveAccount, style: secondaryLinkText),
-                          Text("Sign In", style: linkText),
+                          Text(login, style: linkText),
                         ],
                       ),
                     ),

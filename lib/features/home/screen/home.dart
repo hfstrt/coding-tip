@@ -25,7 +25,7 @@ class HomeScreen extends StatelessWidget {
                 color: Colors.white,
                 alignment: Alignment.center,
                 child: Text(
-                  'Page: $index',style: xLargeBoldText,
+                  'Page: $index',style: xLargeBoldText.copyWith(color: darkRed),
                 ),
               ),
               BottomRightButtons(),
