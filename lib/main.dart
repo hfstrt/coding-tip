@@ -1,6 +1,8 @@
 import 'package:coding_tip/data/strings.dart';
-import 'package:coding_tip/features/home/screen/home.dart';
 import 'package:coding_tip/general_bindings.dart';
+import 'package:coding_tip/routes/app_observers.dart';
+import 'package:coding_tip/routes/app_pages.dart';
+import 'package:coding_tip/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -19,7 +21,9 @@ class MyApp extends StatelessWidget {
       title: appName,
       theme: ThemeData(primarySwatch: Colors.purple),
       initialBinding: GeneralBindings(),
-      home: HomeScreen(),
+      navigatorObservers: [AppRouteObservers()],
+      getPages: AppRoutePages.getPages,
+      initialRoute: AppRoutes.start,
     );
   }
 }
