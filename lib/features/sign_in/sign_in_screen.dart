@@ -58,7 +58,7 @@ class SignInScreen extends StatelessWidget with CustomWidget {
                   appButton(
                     text: login.toUpperCase(),
                     onPressed: () {
-                      Get.toNamed(AppRoutes.home);
+                      Get.offAllNamed(AppRoutes.home);
                     },
                   ),
                   gapH,

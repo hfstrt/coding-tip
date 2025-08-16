@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:coding_tip/app_importer.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  final bool isMyProfile;
+  const ProfileScreen({super.key, required this.isMyProfile});
 
   @override
   Widget build(BuildContext context) {
@@ -13,7 +14,7 @@ class ProfileScreen extends StatelessWidget {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
 
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: !isMyProfile ? null : FloatingActionButton(
         onPressed: () {
           // TODO: Add your new post action here
         },
@@ -70,39 +71,42 @@ class ProfileScreen extends StatelessWidget {
                       ),
 
                       // Glassy Edit Button at Bottom
-                      Positioned(
-                        bottom: 0,
-                        child: ClipRRect(
-                          borderRadius: const BorderRadius.vertical(
-                            bottom: Radius.circular(60),
-                          ),
-                          child: BackdropFilter(
-                            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                            child: Container(
-                              height: 40,
-                              width: 115,
-                              decoration: BoxDecoration(
-                                color: Colors.black.withValues(alpha: 0.3),
-                                borderRadius: const BorderRadius.vertical(
-                                  bottom: Radius.circular(60),
-                                ),
-                              ),
-                              child: TextButton.icon(
-                                icon: const Icon(
-                                  Icons.edit,
-                                  color: Colors.white,
-                                  size: 18,
-                                ),
-                                label: Text(
-                                  "Edit",
-                                  style: mediumText.copyWith(
-                                    color: Colors.white,
+                      Visibility(
+                        visible: isMyProfile,
+                        child: Positioned(
+                          bottom: 0,
+                          child: ClipRRect(
+                            borderRadius: const BorderRadius.vertical(
+                              bottom: Radius.circular(60),
+                            ),
+                            child: BackdropFilter(
+                              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                              child: Container(
+                                height: 40,
+                                width: 115,
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withValues(alpha: 0.3),
+                                  borderRadius: const BorderRadius.vertical(
+                                    bottom: Radius.circular(60),
                                   ),
                                 ),
-                                style: TextButton.styleFrom(
-                                  padding: EdgeInsets.zero,
+                                child: TextButton.icon(
+                                  icon: const Icon(
+                                    Icons.edit,
+                                    color: Colors.white,
+                                    size: 18,
+                                  ),
+                                  label: Text(
+                                    "Edit",
+                                    style: mediumText.copyWith(
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  style: TextButton.styleFrom(
+                                    padding: EdgeInsets.zero,
+                                  ),
+                                  onPressed: () {},
                                 ),
-                                onPressed: () {},
                               ),
                             ),
                           ),
@@ -117,6 +121,7 @@ class ProfileScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      if(isMyProfile)gapH,
                       Text(
                         "Coding Tip",
                         style: xLargeBoldText.copyWith(color: Colors.white),
@@ -125,7 +130,7 @@ class ProfileScreen extends StatelessWidget {
                         "flutterDevelper@codingtip",
                         style: mediumText.copyWith(color: Colors.white),
                       ),
-                      Container(
+                      isMyProfile? gapH:Container(
                         margin: const EdgeInsets.only(
                           top: mediumMargin,
                           bottom: mediumMargin,
