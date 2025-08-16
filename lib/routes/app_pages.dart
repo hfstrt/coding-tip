@@ -28,8 +28,13 @@ class AppRoutePages {
       transition: Transition.size,
     ),
     GetPage(
-      name: AppRoutes.profile,
-      page: () => ProfileScreen(),
+      name: AppRoutes.myProfile,
+      page: () => ProfileScreen(isMyProfile: true,),
+      transition: Transition.upToDown,
+    ),
+    GetPage(
+      name: AppRoutes.userProfile,
+      page: () => ProfileScreen(isMyProfile: false,),
       transition: Transition.downToUp,
     ),
   ];
