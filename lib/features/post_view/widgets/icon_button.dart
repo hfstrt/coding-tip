@@ -12,11 +12,14 @@ class CustomIconButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onPressed,
-      child: Column(
-        children: [
-          Icon(icon,size: largeIconSize,color: darkRed,),
-          Text(text, style: mediumText.copyWith(color: lightRed)),
-        ],
+      child: SizedBox(
+        width: 70,
+        child: Column(
+          children: [
+            Icon(icon,size: largeIconSize,color: darkRed,),
+            Text(text, style: mediumText.copyWith(color: lightRed)),
+          ],
+        ),
       ),
     );
   }
