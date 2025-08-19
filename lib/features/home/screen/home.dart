@@ -51,10 +51,11 @@ class HomeScreen extends StatelessWidget {
           body: c.pages.value[c.selectedIndex.value],
           bottomNavigationBar: BottomNavigationBar(
             selectedItemColor: darkRed,
+            elevation: 2,
             unselectedItemColor: Colors.grey,
             currentIndex: c.selectedIndex.value,
             showUnselectedLabels: true,
-            onTap: (i) => c.selectedIndex.value = i,
+            onTap: (i) => i == 2?Get.toNamed(AppRoutes.makePost) : c.selectedIndex.value = i,
             items: const [
               BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
               BottomNavigationBarItem(icon: Icon(Icons.video_collection), label: "Reel"),
