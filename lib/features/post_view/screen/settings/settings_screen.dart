@@ -295,7 +295,7 @@ class _AccountCardState extends State<_AccountCard> {
 
 class DangerZoneCard extends StatelessWidget {
   final double width;
-  const DangerZoneCard({required this.width});
+  const DangerZoneCard({super.key, required this.width});
   @override
   Widget build(BuildContext context) {
     final c = Get.find<SettingsController>();
