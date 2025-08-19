@@ -1,4 +1,5 @@
 import 'package:coding_tip/features/home/controller/home_controller.dart';
+import 'package:coding_tip/features/post/controller/make_post_controller.dart';
 import 'package:coding_tip/features/post_view/controller/post_view_controller.dart';
 import 'package:coding_tip/features/profile/controller/profile_controller.dart';
 import 'package:get/get.dart';
@@ -10,6 +11,7 @@ class GeneralBindings extends Bindings {
     Get.put(HomeController(), permanent: true);
     Get.put(ProfileController(), permanent: true);
     Get.put(PostViewController(), permanent: true);
+    Get.put(MakePostController(), permanent: true);
   }
 }
 
