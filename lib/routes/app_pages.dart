@@ -1,5 +1,6 @@
 import 'package:coding_tip/app_importer.dart';
 import 'package:coding_tip/features/home/screen/home.dart';
+import 'package:coding_tip/features/post/screen/make_post_screen.dart';
 import 'package:coding_tip/features/profile/screen/profile_screen.dart';
 import 'package:coding_tip/features/sign_in/sign_in_screen.dart';
 import 'package:coding_tip/features/sign_up/sign_up_screen.dart';
@@ -26,6 +27,11 @@ class AppRoutePages {
       name: AppRoutes.home,
       page: () => HomeScreen(),
       transition: Transition.size,
+    ),
+    GetPage(
+      name: AppRoutes.makePost,
+      page: () => MakePostScreen(),
+      transition: Transition.downToUp,
     ),
     GetPage(
       name: AppRoutes.myProfile,
