@@ -1,7 +1,6 @@
 import 'package:coding_tip/features/home/controller/home_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:coding_tip/app_importer.dart';
-import 'package:get/get.dart';
 
 
 class HomeScreen extends StatelessWidget {
@@ -13,7 +12,6 @@ class HomeScreen extends StatelessWidget {
       builder: (c) {
         return Scaffold(
           appBar: c.selectedIndex.value != 0 ? null : AppBar(
-          backgroundColor: darkRed,
           title: Row(
             children: [
               InkWell(
