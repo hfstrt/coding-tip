@@ -1,18 +1,15 @@
-import 'package:coding_tip/data/strings.dart';
+import 'package:coding_tip/app_importer.dart';
+import 'package:coding_tip/features/setting/controller/setting_controller.dart';
 import 'package:coding_tip/general_bindings.dart';
 import 'package:coding_tip/routes/app_observers.dart';
 import 'package:coding_tip/routes/app_pages.dart';
-import 'package:coding_tip/routes/app_routes.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-
-import 'features/post_view/screen/settings/settings_screen.dart';
+import 'themes/app_theme.dart'; // Import your theme file
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-
   Get.put(SettingsController());
-
+  Get.put(ThemeController()); // Initialize theme controller
   runApp(const MyApp());
 }
 
@@ -21,23 +18,20 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: appName,
-      theme: ThemeData(primarySwatch: Colors.purple),
-      initialBinding: GeneralBindings(),
-      navigatorObservers: [AppRouteObservers()],
-      getPages: AppRoutePages.getPages,
-      initialRoute: AppRoutes.start,
+    return GetBuilder<ThemeController>(
+      builder: (themeController) => GetMaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: appName,
+        initialBinding: GeneralBindings(),
+        navigatorObservers: [AppRouteObservers()],
+        getPages: AppRoutePages.getPages,
+        initialRoute: AppRoutes.start,
+
+        // Theme configuration
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        themeMode: themeController.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+      ),
     );
   }
 }
-
-
-
-
-
-
-
-
-
