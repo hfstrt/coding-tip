@@ -96,7 +96,6 @@ class SettingsController extends GetxController {
               Get.back();
               Get.snackbar('Account Deleted', 'We\'re sorry to see you go');
             },
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
             child: const Text('Delete'),
           ),
         ],
