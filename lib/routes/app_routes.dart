@@ -7,4 +7,7 @@ class AppRoutes{
   static const String signin = '/signin';
   static const String signup = '/signup';
   static const String makePost = '/makePost';
+  static const String search = '/search';
+  static const String message = "/message";
+  static const String chat = "/chat";
 }

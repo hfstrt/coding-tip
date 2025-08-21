@@ -1,3 +1,4 @@
+import 'package:coding_tip/features/notification/screen/notification_screen.dart';
 import 'package:coding_tip/features/post/screen/make_post_screen.dart';
 import 'package:coding_tip/features/post_view/screen/home_page_post_view.dart';
 import 'package:coding_tip/features/post_view/screen/post_view_screen.dart';
@@ -14,6 +15,7 @@ class HomeController extends GetxController {
     HomePagePostView(),
     PostViewScreen(),
     MakePostScreen(),
+    NotificationScreen(),
     SettingsScreen(),
   ]);
 }

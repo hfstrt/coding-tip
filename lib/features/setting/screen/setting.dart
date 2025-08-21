@@ -1,5 +1,7 @@
 import 'package:coding_tip/features/setting/controller/setting_controller.dart';
 import 'package:coding_tip/themes/app_theme.dart';
+import 'package:coding_tip/utils/colors.dart';
+import 'package:coding_tip/utils/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,14 +14,13 @@ class SettingsScreen extends StatelessWidget {
     final controller = Get.put(SettingsController());
 
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.background,
       appBar: AppBar(
         title: const Text('Settings'),
         elevation: 0,
         centerTitle: false,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(mediumPadding),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -269,8 +270,11 @@ class SettingsScreen extends StatelessWidget {
 
   Widget _buildSettingsCard(List<Widget> children) {
     return Card(
-      elevation: 2,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      elevation: 1,
+      shadowColor: ThemeController.instance.isDarkMode ? Colors.white : darkRed,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(mediumBorderRadius),
+      ),
       child: Column(children: children),
     );
   }
