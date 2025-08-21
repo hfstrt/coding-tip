@@ -1,4 +1,6 @@
 import 'package:coding_tip/app_importer.dart';
+import 'package:coding_tip/common/widgets/icon/my_icons.dart';
+import 'package:coding_tip/themes/app_theme.dart';
 import 'package:flutter/material.dart';
 
 // Assuming you have these defined elsewhere, or define them here
@@ -33,12 +35,10 @@ class PostCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context); // Access theme for consistent styling
-
     return Card(
       margin: const EdgeInsets.all(smallMargin),
       elevation: 1.0,
-      shadowColor: darkRed,
+      shadowColor: ThemeController.instance.isDarkMode ? Colors.white : darkRed,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(mediumBorderRadius),
       ),
@@ -52,16 +52,19 @@ class PostCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CircleAvatar(
-
                   radius: avatarRadius,
                   // Use a placeholder if no URL is provided
-                  backgroundImage: userAvatarUrl != null
-                      ? NetworkImage(userAvatarUrl!)
-                      : null,
-                  child: userAvatarUrl == null
-                      ? Icon(
-                      Icons.person, size: avatarRadius) // Placeholder icon
-                      : null,
+                  backgroundImage:
+                      userAvatarUrl != null
+                          ? NetworkImage(userAvatarUrl!)
+                          : null,
+                  child:
+                      userAvatarUrl == null
+                          ? MyIconWidget(
+                            icon: Icons.person,
+                            iconSize: avatarRadius,
+                          ) // Placeholder icon
+                          : null,
                 ),
                 const SizedBox(width: smallMargin),
                 Expanded(
@@ -70,24 +73,31 @@ class PostCard extends StatelessWidget {
                     children: [
                       Text(
                         userName,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,color: darkRed),
+                        style: AppTextStyles.primaryText(
+                          context,
+                        ).copyWith(fontSize: largeTextSize),
                       ),
                       Text(
                         userTitle,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                            color:lightRed),
+                        style: AppTextStyles.secondaryText(
+                          context,
+                        ).copyWith(fontSize: smallTextSize),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                       Text(
                         postTime,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                            color:lightRed),
+                        style: AppTextStyles.secondaryText(
+                          context,
+                        ).copyWith(fontSize: smallTextSize),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ],
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.more_horiz,color: darkRed,),
+                  icon: MyIconWidget(icon: Icons.more_horiz),
                   onPressed: () {
                     // Handle more options tap
                     print("More options tapped");
@@ -102,7 +112,7 @@ class PostCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: mediumMargin),
             child: Text(
               postText,
-              style: largeText.copyWith(color: lightRed),
+              style: largeText.copyWith(color:ThemeController.instance.isDarkMode ? Colors.white : lightRed),
             ),
           ),
           const SizedBox(height: smallMargin),
@@ -114,36 +124,30 @@ class PostCard extends StatelessWidget {
               // Add space above image
               child: Image.network(
                 postImageUrl!,
-                width: double.infinity, // Make image take full width
-                fit: BoxFit.cover, // Cover the area, might crop
-                // You might want to specify a height or aspect ratio
-                // height: 200, // Example fixed height
+                width: double.infinity,
+                fit: BoxFit.cover,
               ),
             ),
 
           // 4. Post Stats (Likes, Comments) - Simplified
           Padding(
             padding: const EdgeInsets.symmetric(
-                horizontal: mediumMargin, vertical: smallMargin),
+              horizontal: mediumMargin,
+              vertical: smallMargin,
+            ),
             child: Row(
               children: [
                 if (likesCount > 0)
                   Text(
                     '$likesCount Likes',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                        color: lightRed),
+                    style: AppTextStyles.secondaryText(context),
                   ),
                 if (likesCount > 0 && commentsCount > 0)
-                  Text(
-                    ' • ',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                        color: lightRed),
-                  ),
+                  Text(' • ', style: AppTextStyles.secondaryText(context)),
                 if (commentsCount > 0)
                   Text(
                     '$commentsCount Comments',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                        color: lightRed),
+                    style: AppTextStyles.secondaryText(context),
                   ),
                 // Add reposts if needed
               ],
@@ -151,24 +155,39 @@ class PostCard extends StatelessWidget {
           ),
 
           // Divider
-          const Divider(
-              height: 1, indent: mediumMargin, endIndent: mediumMargin,color: lightRed,),
+          Divider(
+            height: 1,
+            indent: mediumMargin,
+            endIndent: mediumMargin,
+            color:
+                ThemeController.instance.isDarkMode ? Colors.white70 : darkRed,
+          ),
 
           // 5. Action Buttons (Like, Comment, Repost, Send)
           Padding(
             padding: const EdgeInsets.symmetric(
-                horizontal: smallMargin / 2, vertical: smallMargin / 2),
+              horizontal: smallMargin / 2,
+              vertical: smallMargin / 2,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 _buildActionButton(
-                    context, Icons.thumb_up_outlined, "Like", () {
-                  print("Like tapped");
-                }),
+                  context,
+                  Icons.thumb_up_outlined,
+                  "Like",
+                  () {
+                    print("Like tapped");
+                  },
+                ),
                 _buildActionButton(
-                    context, Icons.comment_outlined, "Comment", () {
-                  print("Comment tapped");
-                }),
+                  context,
+                  Icons.comment_outlined,
+                  "Comment",
+                  () {
+                    print("Comment tapped");
+                  },
+                ),
                 _buildActionButton(context, Icons.send_outlined, "Send", () {
                   print("Send tapped");
                 }),
@@ -181,16 +200,22 @@ class PostCard extends StatelessWidget {
   }
 
   // Helper widget for action buttons
-  Widget _buildActionButton(BuildContext context, IconData icon, String label,
-      VoidCallback onPressed) {
+  Widget _buildActionButton(
+    BuildContext context,
+    IconData icon,
+    String label,
+    VoidCallback onPressed,
+  ) {
     return TextButton.icon(
       style: TextButton.styleFrom(
         foregroundColor: darkRed,
         padding: const EdgeInsets.symmetric(
-            horizontal: smallMargin, vertical: mediumMargin / 2),
+          horizontal: smallMargin,
+          vertical: mediumMargin / 2,
+        ),
       ),
-      icon: Icon(icon, size: iconSize),
-      label: Text(label, style:mediumText),
+      icon: MyIconWidget(icon: icon, iconSize: iconSize),
+      label: Text(label, style: AppTextStyles.primaryText(context)),
       onPressed: onPressed,
     );
   }

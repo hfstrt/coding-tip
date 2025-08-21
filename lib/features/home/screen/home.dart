@@ -48,9 +48,7 @@ class HomeScreen extends StatelessWidget {
         ),
           body: c.pages.value[c.selectedIndex.value],
           bottomNavigationBar: BottomNavigationBar(
-            selectedItemColor: darkRed,
             elevation: 2,
-            unselectedItemColor: Colors.grey,
             currentIndex: c.selectedIndex.value,
             showUnselectedLabels: true,
             onTap: (i) => i == 2?Get.toNamed(AppRoutes.makePost) : c.selectedIndex.value = i,
