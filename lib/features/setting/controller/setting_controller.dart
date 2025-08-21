@@ -48,7 +48,7 @@ class SettingsController extends GetxController {
             onPressed: () {
               Get.back();
               // Handle logout logic here
-              Get.snackbar('Success', 'Logged out successfully');
+              SnackBarHelper.showMessage('Success', 'Logged out successfully');
             },
             child: const Text('Logout'),
           ),
@@ -70,7 +70,7 @@ class SettingsController extends GetxController {
           ElevatedButton(
             onPressed: () {
               Get.back();
-              Get.snackbar('Success', 'Cache cleared successfully');
+              SnackBarHelper.showMessage('Success', 'Cache cleared successfully');
             },
             child: const Text('Clear'),
           ),
@@ -94,7 +94,7 @@ class SettingsController extends GetxController {
           ElevatedButton(
             onPressed: () {
               Get.back();
-              Get.snackbar('Account Deleted', 'We\'re sorry to see you go');
+              SnackBarHelper.showMessage('Account Deleted', 'We\'re sorry to see you go');
             },
             child: const Text('Delete'),
           ),
