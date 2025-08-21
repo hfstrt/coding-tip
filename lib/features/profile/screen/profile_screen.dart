@@ -6,6 +6,7 @@ import 'package:coding_tip/app_importer.dart';
 
 class ProfileScreen extends StatelessWidget {
   final bool isMyProfile;
+
   const ProfileScreen({super.key, required this.isMyProfile});
 
   @override
@@ -14,14 +15,17 @@ class ProfileScreen extends StatelessWidget {
     final double statusBarHeight = MediaQuery.of(context).padding.top;
 
     return Scaffold(
-      floatingActionButton: !isMyProfile ? null : FloatingActionButton(
-        onPressed: () {
-          // TODO: Add your new post action here
-        },
-        backgroundColor: darkRed,
-        elevation: 0,
-        child: const Icon(Icons.add, size: 28, color: Colors.white),
-      ),
+      floatingActionButton:
+          !isMyProfile
+              ? null
+              : FloatingActionButton(
+                onPressed: () {
+                  Get.toNamed(AppRoutes.makePost);
+                },
+                backgroundColor: darkRed,
+                elevation: 0,
+                child: const Icon(Icons.add, size: 28, color: Colors.white),
+              ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
       body: Column(
@@ -121,7 +125,7 @@ class ProfileScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if(isMyProfile)gapH,
+                      if (isMyProfile) gapH,
                       Text(
                         "Coding Tip",
                         style: xLargeBoldText.copyWith(color: Colors.white),
@@ -130,25 +134,27 @@ class ProfileScreen extends StatelessWidget {
                         "flutterDevelper@codingtip",
                         style: mediumText.copyWith(color: Colors.white),
                       ),
-                      isMyProfile? gapH:Container(
-                        margin: const EdgeInsets.only(
-                          top: mediumMargin,
-                          bottom: mediumMargin,
-                        ),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: largePadding,
-                          vertical: mediumPadding,
-                        ),
-                        constraints: const BoxConstraints(minWidth: 200),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(
-                            smallBorderRadius,
+                      isMyProfile
+                          ? gapH
+                          : Container(
+                            margin: const EdgeInsets.only(
+                              top: mediumMargin,
+                              bottom: mediumMargin,
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: largePadding,
+                              vertical: mediumPadding,
+                            ),
+                            constraints: const BoxConstraints(minWidth: 200),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(
+                                smallBorderRadius,
+                              ),
+                            ),
+                            alignment: Alignment.center,
+                            child: Text("Follow", style: mediumText),
                           ),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text("Follow", style: mediumText),
-                      ),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -227,7 +233,6 @@ class ProfileScreen extends StatelessWidget {
                                 height: 30,
                                 decoration: BoxDecoration(
                                   color: Colors.black.withValues(alpha: 0.3),
-
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.start,
