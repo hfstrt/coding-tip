@@ -39,6 +39,8 @@ class AppTheme {
         iconTheme: IconThemeData(color: Colors.white),
         actionsIconTheme: IconThemeData(color: Colors.white),
       ),
+      // Scaffold theme
+      scaffoldBackgroundColor: Color(0xFFF1F1F1),
 
       // Button themes
       elevatedButtonTheme: ElevatedButtonThemeData(
@@ -169,6 +171,8 @@ class AppTheme {
         iconTheme: IconThemeData(color: darkRed),
         actionsIconTheme: IconThemeData(color: darkRed),
       ),
+      // Scaffold theme
+      scaffoldBackgroundColor:  Colors.black,
 
       // Button themes
       elevatedButtonTheme: ElevatedButtonThemeData(

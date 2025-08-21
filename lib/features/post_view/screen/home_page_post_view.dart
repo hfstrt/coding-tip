@@ -1,5 +1,4 @@
 import 'package:coding_tip/features/post_view/widgets/post_card.dart';
-import 'package:coding_tip/themes/app_theme.dart';
 import 'package:flutter/material.dart';
 
 class HomePagePostView extends StatelessWidget {
@@ -9,7 +8,6 @@ class HomePagePostView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
 
-      backgroundColor:ThemeController.instance.isDarkMode ? Colors.black :  Colors.white70,
       body: ListView(
         children: const [
 

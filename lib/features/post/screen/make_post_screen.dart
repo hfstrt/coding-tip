@@ -3,6 +3,7 @@ import 'package:coding_tip/app_importer.dart';
 import 'package:coding_tip/features/post/controller/make_post_controller.dart';
 import 'package:coding_tip/features/post/widgets/image_view.dart';
 import 'package:coding_tip/features/post/widgets/text_style_dropdown.dart';
+import 'package:coding_tip/themes/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -13,9 +14,10 @@ class MakePostScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
+      backgroundColor:ThemeController.instance.isDarkMode ? Colors.black87 :  Colors.white,
       appBar: AppBar(
-        backgroundColor: darkRed,
         title: Text(
           "Create a Post",
           style: xLargeBoldText.copyWith(color: Colors.white),
