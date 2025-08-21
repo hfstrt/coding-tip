@@ -1,8 +1,6 @@
-import 'dart:ui';
 import 'package:coding_tip/utils/colors.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
 
 class AppTheme {
   // Private constructor
@@ -22,12 +20,12 @@ class AppTheme {
         primary: darkRed,
         secondary: accentPurple,
         surface: Colors.white,
-        background: Color(0xFFF5F5F5),
+        // ✅ replaced deprecated background with surfaceContainerLowest
+        surfaceContainerLowest: Color(0xFFF5F5F5),
         error: Colors.red,
         onPrimary: Colors.white,
         onSecondary: Colors.white,
         onSurface: Colors.black87,
-        onBackground: Colors.black87,
         onError: Colors.white,
         outline: borderRed,
       ),
@@ -56,7 +54,6 @@ class AppTheme {
         ),
       ),
 
-
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: darkRed,
@@ -83,14 +80,14 @@ class AppTheme {
 
       // Switch theme
       switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateProperty.resolveWith<Color>((states) {
-          if (states.contains(MaterialState.selected)) {
+        thumbColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.selected)) {
             return darkRed;
           }
           return Colors.grey;
         }),
-        trackColor: MaterialStateProperty.resolveWith<Color>((states) {
-          if (states.contains(MaterialState.selected)) {
+        trackColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.selected)) {
             return lightRed;
           }
           return Colors.grey.shade300;
@@ -99,19 +96,19 @@ class AppTheme {
 
       // Checkbox theme
       checkboxTheme: CheckboxThemeData(
-        fillColor: MaterialStateProperty.resolveWith<Color>((states) {
-          if (states.contains(MaterialState.selected)) {
+        fillColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.selected)) {
             return darkRed;
           }
           return Colors.transparent;
         }),
-        checkColor: MaterialStateProperty.all(Colors.white),
+        checkColor: WidgetStateProperty.all(Colors.white),
       ),
 
       // Radio theme
       radioTheme: RadioThemeData(
-        fillColor: MaterialStateProperty.resolveWith<Color>((states) {
-          if (states.contains(MaterialState.selected)) {
+        fillColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.selected)) {
             return darkRed;
           }
           return Colors.grey;
@@ -123,6 +120,19 @@ class AppTheme {
         backgroundColor: darkRed,
         foregroundColor: Colors.white,
       ),
+
+      // Inside AppTheme.lightTheme
+      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+        backgroundColor: Colors.white,
+        selectedItemColor: darkRed,
+        unselectedItemColor: Colors.grey,
+        selectedLabelStyle: TextStyle(fontWeight: FontWeight.w600),
+        unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w400),
+        showUnselectedLabels: true,
+        type: BottomNavigationBarType.fixed,
+      ),
+
+
     );
   }
 
@@ -140,12 +150,12 @@ class AppTheme {
         primary: darkRed,
         secondary: accentPurple,
         surface: Color(0xFF1E1E1E),
-        background: Color(0xFF121212),
+        // ✅ replaced deprecated background with surfaceContainerLowest
+        surfaceContainerLowest: Color(0xFF121212),
         error: Colors.redAccent,
         onPrimary: Colors.white,
         onSecondary: Colors.white,
         onSurface: Colors.white,
-        onBackground: Colors.white,
         onError: Colors.white,
         outline: borderRed,
       ),
@@ -176,7 +186,6 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: darkRed,
-
           side: const BorderSide(color: borderRed, width: 1.5),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
           shape: RoundedRectangleBorder(
@@ -200,14 +209,14 @@ class AppTheme {
 
       // Switch theme
       switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateProperty.resolveWith<Color>((states) {
-          if (states.contains(MaterialState.selected)) {
+        thumbColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.selected)) {
             return darkRed;
           }
           return Colors.grey;
         }),
-        trackColor: MaterialStateProperty.resolveWith<Color>((states) {
-          if (states.contains(MaterialState.selected)) {
+        trackColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.selected)) {
             return lightRed;
           }
           return Colors.grey.shade700;
@@ -216,19 +225,19 @@ class AppTheme {
 
       // Checkbox theme
       checkboxTheme: CheckboxThemeData(
-        fillColor: MaterialStateProperty.resolveWith<Color>((states) {
-          if (states.contains(MaterialState.selected)) {
+        fillColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.selected)) {
             return darkRed;
           }
           return Colors.transparent;
         }),
-        checkColor: MaterialStateProperty.all(Colors.white),
+        checkColor: WidgetStateProperty.all(Colors.white),
       ),
 
       // Radio theme
       radioTheme: RadioThemeData(
-        fillColor: MaterialStateProperty.resolveWith<Color>((states) {
-          if (states.contains(MaterialState.selected)) {
+        fillColor: WidgetStateProperty.resolveWith<Color>((states) {
+          if (states.contains(WidgetState.selected)) {
             return darkRed;
           }
           return Colors.grey;
@@ -240,6 +249,18 @@ class AppTheme {
         backgroundColor: darkRed,
         foregroundColor: Colors.white,
       ),
+
+      // Inside AppTheme.darkTheme
+      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+        backgroundColor: Color(0xFF1E1E1E),
+        selectedItemColor: darkRed,
+        unselectedItemColor: Colors.white70,
+        selectedLabelStyle: TextStyle(fontWeight: FontWeight.w600),
+        unselectedLabelStyle: TextStyle(fontWeight: FontWeight.w400),
+        showUnselectedLabels: true,
+        type: BottomNavigationBarType.fixed,
+      ),
+
     );
   }
 
@@ -247,13 +268,18 @@ class AppTheme {
   static MaterialColor _createMaterialColor(Color color) {
     List<double> strengths = <double>[.05];
     final swatch = <int, Color>{};
-    final int r = color.red, g = color.green, b = color.blue;
+
+    final int r = (color.r * 255.0).round() & 0xff;
+    final int g = (color.g * 255.0).round() & 0xff;
+    final int b = (color.b * 255.0).round() & 0xff;
 
     for (int i = 1; i < 10; i++) {
       strengths.add(0.1 * i);
     }
+
     for (double strength in strengths) {
       final double ds = 0.5 - strength;
+
       swatch[(strength * 1000).round()] = Color.fromRGBO(
         r + ((ds < 0 ? r : (255 - r)) * ds).round(),
         g + ((ds < 0 ? g : (255 - g)) * ds).round(),
@@ -261,12 +287,15 @@ class AppTheme {
         1,
       );
     }
-    return MaterialColor(color.value, swatch);
+
+    return MaterialColor(color.toARGB32(), swatch);
   }
 }
 
 // Theme Controller for managing theme state
 class ThemeController extends GetxController {
+  static ThemeController get instance => Get.find<ThemeController>();
+
   // Observable for theme mode
   final _isDarkMode = false.obs;
 
@@ -274,7 +303,8 @@ class ThemeController extends GetxController {
   bool get isDarkMode => _isDarkMode.value;
 
   // Getter for current theme data
-  ThemeData get currentTheme => _isDarkMode.value ? AppTheme.darkTheme : AppTheme.lightTheme;
+  ThemeData get currentTheme =>
+      _isDarkMode.value ? AppTheme.darkTheme : AppTheme.lightTheme;
 
   // Method to toggle theme
   void toggleTheme() {
