@@ -2,6 +2,7 @@ import 'package:coding_tip/features/setting/controller/setting_controller.dart';
 import 'package:coding_tip/themes/app_theme.dart';
 import 'package:coding_tip/utils/colors.dart';
 import 'package:coding_tip/utils/sizes.dart';
+import 'package:coding_tip/utils/snack_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -186,25 +187,25 @@ class SettingsScreen extends StatelessWidget {
                 icon: Icons.help_outline,
                 title: 'Help Center',
                 subtitle: 'Get help and support',
-                onTap: () => Get.snackbar('Help Center', 'Opening help center...'),
+                onTap: () => SnackBarHelper.showMessage('Help Center', 'Opening help center...'),
               ),
               _buildActionTile(
                 icon: Icons.feedback,
                 title: 'Send Feedback',
                 subtitle: 'Share your thoughts with us',
-                onTap: () => Get.snackbar('Feedback', 'Opening feedback form...'),
+                onTap: () => SnackBarHelper.showMessage('Feedback', 'Opening feedback form...'),
               ),
               _buildActionTile(
                 icon: Icons.star_rate,
                 title: 'Rate App',
                 subtitle: 'Rate us on the app store',
-                onTap: () => Get.snackbar('Rate App', 'Opening app store...'),
+                onTap: () => SnackBarHelper.showMessage('Rate App', 'Opening app store...'),
               ),
               _buildActionTile(
                 icon: Icons.info_outline,
                 title: 'About',
                 subtitle: 'Version ${controller.appVersion}',
-                onTap: () => Get.snackbar('About', 'Version ${controller.appVersion}'),
+                onTap: () => SnackBarHelper.showMessage('About', 'Version ${controller.appVersion}'),
               ),
             ]),
 
@@ -217,7 +218,7 @@ class SettingsScreen extends StatelessWidget {
                 icon: Icons.storage,
                 title: 'Storage Usage',
                 subtitle: 'See how much space the app uses',
-                onTap: () => Get.snackbar('Storage', 'App uses 245 MB'),
+                onTap: () => SnackBarHelper.showMessage('Storage', 'App uses 245 MB'),
               ),
               _buildActionTile(
                 icon: Icons.cleaning_services,
