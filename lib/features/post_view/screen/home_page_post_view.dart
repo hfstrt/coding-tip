@@ -8,7 +8,6 @@ class HomePagePostView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
 
-      backgroundColor: Colors.grey[200],
       body: ListView(
         children: const [
 
