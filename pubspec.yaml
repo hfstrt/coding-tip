@@ -13,6 +13,9 @@ dependencies:
   cupertino_icons: ^1.0.8
   get: ^4.7.2
   cached_network_image: ^3.4.1
+  firebase_core:
+  firebase_auth:
+  cloud_firestore:
   animations: ^2.0.11
   font_awesome_flutter: ^10.9.0
   tiktoklikescroller: ^0.2.8
@@ -21,6 +24,10 @@ dependencies:
   url_launcher: ^6.3.0
   flutter_colorpicker: ^1.1.0
   google_fonts: ^6.3.0
+  image_picker: ^1.0.7
+  image_cropper:
+  image_cropper_for_web:
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

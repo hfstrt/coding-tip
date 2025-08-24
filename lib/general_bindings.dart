@@ -10,6 +10,8 @@ import 'package:coding_tip/features/setting/controller/setting_controller.dart';
 import 'package:coding_tip/themes/app_theme.dart';
 import 'package:get/get.dart';
 
+import 'features/profile/screen/profile_screen.dart';
+
 class GeneralBindings extends Bindings {
 
   @override

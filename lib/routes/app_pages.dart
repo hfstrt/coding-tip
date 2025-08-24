@@ -5,9 +5,10 @@ import 'package:coding_tip/features/message/screen/message_screen.dart';
 import 'package:coding_tip/features/post/screen/make_post_screen.dart';
 import 'package:coding_tip/features/profile/screen/profile_screen.dart';
 import 'package:coding_tip/features/search/screen/search_screen.dart';
-import 'package:coding_tip/features/sign_in/sign_in_screen.dart';
-import 'package:coding_tip/features/sign_up/sign_up_screen.dart';
 import 'package:coding_tip/features/splash/welcome_screen.dart';
+
+import '../features/auth/sign_in/sign_in_screen.dart';
+import '../features/auth/sign_up/sign_up_screen.dart';
 
 class AppRoutePages {
   static var getPages = [
@@ -18,7 +19,7 @@ class AppRoutePages {
     ),
     GetPage(
       name: AppRoutes.signup,
-      page: () => SignupScreen(),
+      page: () => SignUpScreen(),
       transition: Transition.size,
     ),
     GetPage(

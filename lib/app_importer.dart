@@ -18,6 +18,8 @@ export 'package:coding_tip/common/widgets/custom/custom_widget.dart';
 export 'package:coding_tip/utils/sizes.dart';
 export 'package:coding_tip/utils/screen_message.dart';
 export 'Package:coding_tip/utils/colors.dart';
+export 'package:coding_tip/utils/snack_bar.dart';
+
 
 
 //routes imports
