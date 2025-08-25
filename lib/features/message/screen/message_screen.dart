@@ -1,6 +1,5 @@
-import 'package:coding_tip/features/chat/screen/chat_screen.dart';
 import 'package:coding_tip/features/message/controller/message_controller.dart';
-import 'package:coding_tip/data/message.dart';
+import 'package:coding_tip/data/models/message.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

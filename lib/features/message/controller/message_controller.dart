@@ -1,4 +1,4 @@
-import 'package:coding_tip/data/message.dart';
+import 'package:coding_tip/data/models/message.dart';
 import 'package:get/get.dart';
 
 class MessageController extends GetxController {

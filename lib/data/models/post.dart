@@ -1,4 +1,4 @@
-import 'package:coding_tip/data/comment.dart';
+import 'package:coding_tip/data/models/comment.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class PostModel {

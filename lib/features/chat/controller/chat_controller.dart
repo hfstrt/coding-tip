@@ -1,4 +1,4 @@
-import 'package:coding_tip/data/chat.dart';
+import 'package:coding_tip/data/models/chat.dart';
 import 'package:get/get.dart';
 
 
