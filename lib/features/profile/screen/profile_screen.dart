@@ -109,7 +109,7 @@ class ProfileScreen extends StatelessWidget {
                                   style: TextButton.styleFrom(
                                     padding: EdgeInsets.zero,
                                   ),
-                                  onPressed: () {},
+                                  onPressed: () {SelectFile.pickImages();},
                                 ),
                               ),
                             ),
