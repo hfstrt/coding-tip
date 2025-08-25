@@ -1,19 +1,51 @@
+
+enum MessageStatus { sent, delivered, read }
+
 class Message {
   final String id;
+  final String senderId;
   final String senderName;
   final String lastMessage;
   final DateTime time;
-  final bool isUnread;
   final String avatarUrl;
-  final String senderId;
+  final MessageStatus status;
 
-  Message( {
+  Message({
     required this.id,
     required this.senderId,
     required this.senderName,
     required this.lastMessage,
     required this.time,
-    this.isUnread = false,
     required this.avatarUrl,
+    this.status = MessageStatus.sent,
   });
+
+  /// Convert enum to string for Firestore
+  Map<String, dynamic> toMap() {
+    return {
+      'id': id,
+      'senderId': senderId,
+      'senderName': senderName,
+      'lastMessage': lastMessage,
+      'time': time.toIso8601String(),
+      'avatarUrl': avatarUrl,
+      'status': status.toString().split('.').last,
+    };
+  }
+
+  /// Convert back from map
+  factory Message.fromMap(Map<String, dynamic> map) {
+    return Message(
+      id: map['id'] ?? '',
+      senderId: map['senderId'] ?? '',
+      senderName: map['senderName'] ?? '',
+      lastMessage: map['lastMessage'] ?? '',
+      time: DateTime.tryParse(map['time'] ?? '') ?? DateTime.now(),
+      avatarUrl: map['avatarUrl'] ?? '',
+      status: MessageStatus.values.firstWhere(
+            (e) => e.toString().split('.').last == map['status'],
+        orElse: () => MessageStatus.sent,
+      ),
+    );
+  }
 }
