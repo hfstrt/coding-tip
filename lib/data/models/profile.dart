@@ -1,6 +1,7 @@
 class ProfileModel {
   String id;
   String name;
+  String email;
   String userName;
   String? description;
   String? primarySkill;
@@ -17,6 +18,7 @@ class ProfileModel {
   ProfileModel({
     required this.id,
     required this.name,
+    required this.email,
     required this.userName,
     this.description,
     this.primarySkill,
@@ -36,6 +38,7 @@ class ProfileModel {
     return ProfileModel(
       id: documentId,
       name: map['name'] ?? '',
+      email: map['email'] ?? '',
       userName: map['userName'] ?? '',
       description: map['description'],
       primarySkill: map['primarySkill'],
@@ -55,6 +58,7 @@ class ProfileModel {
   Map<String, dynamic> toMap() {
     return {
       'name': name,
+      'email': email,
       'userName': userName,
       'description': description,
       'primarySkill': primarySkill,
