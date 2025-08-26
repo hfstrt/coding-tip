@@ -40,9 +40,9 @@ class NotificationModel {
   }
 
   // Create from JSON
-  factory NotificationModel.fromJson(Map<String, dynamic> json) {
+  factory NotificationModel.fromJson(Map<String, dynamic> json, String docId) {
     return NotificationModel(
-      id: json['id'] ?? '',
+      id: docId,
       userId: json['userId'] ?? '',
       senderId: json['senderId'] ?? '',
       title: json['title'] ?? '',

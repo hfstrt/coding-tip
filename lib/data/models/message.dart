@@ -34,9 +34,9 @@ class Message {
   }
 
   /// Convert back from map
-  factory Message.fromMap(Map<String, dynamic> map) {
+  factory Message.fromMap(Map<String, dynamic> map, String docId) {
     return Message(
-      id: map['id'] ?? '',
+      id: docId,
       senderId: map['senderId'] ?? '',
       senderName: map['senderName'] ?? '',
       lastMessage: map['lastMessage'] ?? '',
