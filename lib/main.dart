@@ -1,6 +1,7 @@
 import 'package:coding_tip/app_importer.dart';
 import 'package:coding_tip/data/service/profile_service.dart';
 import 'package:coding_tip/features/auth/controller/auth_controller.dart';
+import 'package:coding_tip/features/profile/controller/profile_controller.dart';
 import 'package:coding_tip/features/setting/controller/setting_controller.dart';
 import 'package:coding_tip/firebase_options.dart';
 import 'package:coding_tip/general_bindings.dart';
@@ -17,6 +18,7 @@ void main() async{
   );
   await Get.putAsync<ProfileService>(() => ProfileService().init());
   Get.put(AuthController());
+  Get.put(ProfileController());
   Get.put(SettingsController());
   Get.put(ThemeController()); // Initialize theme controller
   runApp(const MyApp());
