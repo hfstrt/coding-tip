@@ -1,4 +1,4 @@
-import 'package:coding_tip/features/chat/controller/chat_controller.dart';
+import 'package:coding_tip/features/auth/controller/auth_controller.dart';
 import 'package:coding_tip/features/home/controller/home_controller.dart';
 import 'package:coding_tip/features/message/controller/message_controller.dart';
 import 'package:coding_tip/features/notification/controller/notification_controller.dart';
@@ -10,12 +10,11 @@ import 'package:coding_tip/features/setting/controller/setting_controller.dart';
 import 'package:coding_tip/themes/app_theme.dart';
 import 'package:get/get.dart';
 
-import 'features/profile/screen/profile_screen.dart';
-
 class GeneralBindings extends Bindings {
 
   @override
   void dependencies() {
+    Get.put(AuthController(), permanent: true);
     Get.put(HomeController(), permanent: true);
     Get.put(ProfileController(), permanent: true);
     Get.put(PostViewController(), permanent: true);
