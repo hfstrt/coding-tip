@@ -1,4 +1,5 @@
 import 'package:coding_tip/app_importer.dart';
+import 'package:coding_tip/features/auth/controller/auth_controller.dart';
 import 'package:flutter/material.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -7,6 +8,7 @@ class WelcomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
+    final AuthController authController = Get.find<AuthController>();
 
     return Scaffold(
       body: Container(
@@ -27,7 +29,6 @@ class WelcomeScreen extends StatelessWidget {
               foreground: darkRed,
             ),
             gapH,
-
             _buildButton(
               text: signup,
               onTap: () => Get.toNamed(AppRoutes.signup),
@@ -35,15 +36,21 @@ class WelcomeScreen extends StatelessWidget {
               foreground: Colors.white,
             ),
             gapHH,
-            Text(socialLogin, style: mediumText.copyWith(color: Colors.white70),),
+            Text(
+              socialLogin,
+              style: mediumText.copyWith(color: Colors.white70),
+            ),
             gapSmH,
-            _buildButton(
-              text: googleLogin,
-              onTap: () {},
+            Obx(() => _buildButton(
+              text: authController.isLoading.value ? "Signing in..." : googleLogin,
+              onTap: authController.isLoading.value
+                  ? () {} // Disable button while loading
+                  : () => authController.loginWithGoogle(),
               background: lightRed,
               foreground: Colors.white,
               icon: "assets/images/google.png",
-            ),
+              isLoading: authController.isLoading.value,
+            )),
           ],
         ),
       ),
@@ -56,14 +63,17 @@ class WelcomeScreen extends StatelessWidget {
     required Color background,
     required Color foreground,
     String? icon,
+    bool isLoading = false,
   }) {
     return SizedBox(
       width: 300,
       child: ElevatedButton(
-        onPressed: onTap,
+        onPressed: isLoading ? null : onTap,
         style: ElevatedButton.styleFrom(
           backgroundColor: background,
           foregroundColor: foreground,
+          disabledBackgroundColor: background.withOpacity(0.6),
+          disabledForegroundColor: foreground.withOpacity(0.6),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(xxLargeBorderRadius),
           ),
@@ -72,8 +82,19 @@ class WelcomeScreen extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (icon != null) Image.asset(icon, height: 22, width: 22),
-            if (icon != null) gapW,
+            if (isLoading)
+              SizedBox(
+                height: 22,
+                width: 22,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2,
+                  valueColor: AlwaysStoppedAnimation<Color>(foreground),
+                ),
+              )
+            else if (icon != null)
+              Image.asset(icon, height: 22, width: 22),
+
+            if ((icon != null && !isLoading) || isLoading) gapW,
             Text(text),
           ],
         ),

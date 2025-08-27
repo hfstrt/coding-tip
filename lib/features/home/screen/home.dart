@@ -27,16 +27,6 @@ class HomeScreen extends StatelessWidget {
                   now.difference(lastPressed!) > const Duration(seconds: 2)) {
                 lastPressed = now;
                 SnackBarHelper.showMessage("Exit App", "Press back again to exit");
-                // SnackBarHelper.showMessage(
-                //   "Exit App",
-                //   "Press back again to exit",
-                //   snackPosition: SnackPosition.BOTTOM,
-                //   backgroundColor: darkRed,
-                //   colorText: Colors.white,
-                //   margin: const EdgeInsets.all(mediumMargin),
-                //   borderRadius: smallBorderRadius,
-                //   duration: const Duration(seconds: 2), // auto dismiss
-                // );
               } else {
                 // ✅ Proper app exit
                 if (Platform.isAndroid) {
@@ -55,9 +45,22 @@ class HomeScreen extends StatelessWidget {
                 children: [
                   InkWell(
                     onTap: () => Get.toNamed(AppRoutes.myProfile),
-                    child: const CircleAvatar(
-                      radius: 22,
-                      backgroundImage: NetworkImage(myImage),
+                    child: Container(
+                      height: 44,
+                      width: 44,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white,
+                        image: c.controller.currentProfile.value?.profilePic == null
+                            ? null
+                            : DecorationImage(
+                          image: NetworkImage(c.controller.currentProfile.value!.profilePic!),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      child: c.controller.currentProfile.value?.profilePic == null
+                          ? const Icon(Icons.person, size: 33, color: Colors.grey)
+                          : null,
                     ),
                   ),
                   gapSmW,
@@ -65,7 +68,10 @@ class HomeScreen extends StatelessWidget {
                     text: TextSpan(
                       children: [
                         TextSpan(text: "Hi, ", style: xLargeBoldText),
-                        TextSpan(text: "User", style: xLargeText),
+                        TextSpan(
+                          text: (c.controller.currentProfile.value?.name.split(" ").first ?? ""),
+                          style: xLargeText,
+                        ),
                       ],
                     ),
                   ),

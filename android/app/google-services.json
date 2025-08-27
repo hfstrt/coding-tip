@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "11529750229",
+    "project_id": "codetip-2025",
+    "storage_bucket": "codetip-2025.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:11529750229:android:b273bda53dc23fdac3045c",
+        "android_client_info": {
+          "package_name": "com.snapzo.sanpzo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBVt_U1vJEXgT6QeGTpqwzamoBgG_lHNLI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

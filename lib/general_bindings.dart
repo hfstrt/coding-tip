@@ -3,6 +3,7 @@ import 'package:coding_tip/data/service/message_service.dart';
 import 'package:coding_tip/data/service/notification_service.dart';
 import 'package:coding_tip/data/service/post_service.dart';
 import 'package:coding_tip/data/service/profile_service.dart';
+import 'package:coding_tip/features/auth/controller/auth_controller.dart';
 import 'package:coding_tip/features/home/controller/home_controller.dart';
 import 'package:coding_tip/features/message/controller/message_controller.dart';
 import 'package:coding_tip/features/notification/controller/notification_controller.dart';
@@ -18,6 +19,7 @@ class GeneralBindings extends Bindings {
   @override
   void dependencies() {
     // Controllers
+    Get.put(AuthController(), permanent: true);
     Get.put(HomeController(), permanent: true);
     Get.put(ProfileController(), permanent: true);
     Get.put(PostViewController(), permanent: true);
