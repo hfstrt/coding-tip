@@ -28,6 +28,9 @@ dependencies:
   image_cropper:
   image_cropper_for_web:
 
+  file_picker: ^10.3.2
+  firebase_dart: ^1.4.3
+  cloud_firestore: ^6.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

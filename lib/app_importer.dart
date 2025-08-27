@@ -19,6 +19,8 @@ export 'package:coding_tip/utils/sizes.dart';
 export 'package:coding_tip/utils/screen_message.dart';
 export 'Package:coding_tip/utils/colors.dart';
 export 'package:coding_tip/utils/snack_bar.dart';
+export 'package:coding_tip/utils/select_file.dart';
+
 
 
 
