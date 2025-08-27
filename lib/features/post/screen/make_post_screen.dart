@@ -4,7 +4,6 @@ import 'package:coding_tip/features/post/controller/make_post_controller.dart';
 import 'package:coding_tip/features/post/widgets/image_view.dart';
 import 'package:coding_tip/features/post/widgets/text_style_dropdown.dart';
 import 'package:coding_tip/themes/app_theme.dart';
-import 'package:coding_tip/utils/select_file.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -15,9 +14,9 @@ class MakePostScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
-      backgroundColor:
-          ThemeController.instance.isDarkMode ? Colors.black87 : Colors.white,
+      backgroundColor:ThemeController.instance.isDarkMode ? Colors.black87 :  Colors.white,
       appBar: AppBar(
         title: Text(
           "Create a Post",
@@ -212,25 +211,9 @@ class MakePostScreen extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
-                    _buildPostOption(Icons.photo, "Photo", Colors.green, () {
-                      SelectFile.pickImages();
-                    }),
-                    _buildPostOption(
-                      Icons.videocam,
-                      "Video",
-                      Colors.purple,
-                      () {
-                        SelectFile.pickVideos();
-                      },
-                    ),
-                    _buildPostOption(
-                      Icons.picture_as_pdf,
-                      "PDF",
-                      Colors.red,
-                      () {
-                        SelectFile.pickPdfs();
-                      },
-                    ),
+                    _buildPostOption(Icons.photo, "Photo", Colors.green),
+                    _buildPostOption(Icons.videocam, "Video", Colors.purple),
+                    _buildPostOption(Icons.picture_as_pdf, "PDF", Colors.red),
                   ],
                 ),
               ),
@@ -242,14 +225,11 @@ class MakePostScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildPostOption(
-    IconData icon,
-    String label,
-    Color color,
-    VoidCallback onTap,
-  ) {
+  Widget _buildPostOption(IconData icon, String label, Color color) {
     return InkWell(
-      onTap: onTap,
+      onTap: () {
+        controller.isMediaSelected.toggle();
+      },
       child: SizedBox(
         width: 70,
         child: Column(

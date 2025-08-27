@@ -1,5 +1,5 @@
+import 'package:coding_tip/features/chat/screen/chat_screen.dart';
 import 'package:coding_tip/features/message/controller/message_controller.dart';
-import 'package:coding_tip/data/models/message.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -13,7 +13,7 @@ class MessageScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Messages"),
+        title: Text("Messages"),
         elevation: 1,
         leading: IconButton(
           icon: const Icon(Icons.clear, color: Colors.white),
@@ -32,11 +32,10 @@ class MessageScreen extends StatelessWidget {
 
         return ListView.separated(
           itemCount: controller.messages.length,
-          separatorBuilder: (_, __) =>
-              Divider(color: theme.outlineVariant.withOpacity(0.3)),
+          separatorBuilder:
+              (_, __) => Divider(color: theme.outlineVariant.withOpacity(0.3)),
           itemBuilder: (context, index) {
             final msg = controller.messages[index];
-
             return ListTile(
               leading: CircleAvatar(
                 backgroundImage: NetworkImage(msg.avatarUrl),
@@ -46,45 +45,33 @@ class MessageScreen extends StatelessWidget {
                 msg.senderName,
                 style: TextStyle(
                   color: theme.onSurface,
-                  fontWeight: msg.status == MessageStatus.read
-                      ? FontWeight.normal
-                      : FontWeight.bold,
+                  fontWeight:
+                      msg.isUnread ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
-              subtitle: Row(
-                children: [
-                  _buildStatusIcon(msg.status, theme),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    child: Text(
-                      msg.lastMessage,
-                      style: TextStyle(
-                        color: theme.onSurfaceVariant,
-                        fontWeight: msg.status == MessageStatus.read
-                            ? FontWeight.normal
-                            : FontWeight.w600,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                ],
+              subtitle: Text(
+                msg.lastMessage,
+                style: TextStyle(
+                  color: theme.onSurfaceVariant,
+                  fontWeight:
+                      msg.isUnread ? FontWeight.w600 : FontWeight.normal,
+                ),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
               trailing: Text(
                 _formatTime(msg.time),
                 style: TextStyle(
-                  color: msg.status == MessageStatus.read
-                      ? theme.onSurfaceVariant
-                      : theme.primary,
+                  color: msg.isUnread ? theme.primary : theme.onSurfaceVariant,
                   fontSize: 12,
-                  fontWeight: msg.status == MessageStatus.read
-                      ? FontWeight.normal
-                      : FontWeight.bold,
+                  fontWeight:
+                      msg.isUnread ? FontWeight.bold : FontWeight.normal,
                 ),
               ),
               onTap: () {
-                // Mark as read when opened
-                controller.updateMessageStatus(msg.id, MessageStatus.read);
+                // Mark as read
+                controller.markAsRead(msg.id);
+
 
                 Get.toNamed("/chat", arguments: {
                   "currentUserId": controller.currentUserId,
@@ -99,21 +86,6 @@ class MessageScreen extends StatelessWidget {
     );
   }
 
-  /// WhatsApp style ticks
-  Widget _buildStatusIcon(MessageStatus status, ColorScheme theme) {
-    switch (status) {
-      case MessageStatus.sent:
-        return const Icon(Icons.check, size: 16, color: Colors.grey);
-      case MessageStatus.delivered:
-        return const Icon(Icons.done_all, size: 16, color: Colors.grey);
-      case MessageStatus.read:
-        return const Icon(Icons.done_all, size: 16, color: Colors.blue);
-      default:
-        return const SizedBox.shrink();
-    }
-  }
-
-  /// Format chat time display
   String _formatTime(DateTime time) {
     final now = DateTime.now();
     final difference = now.difference(time);
@@ -123,6 +95,7 @@ class MessageScreen extends StatelessWidget {
     } else if (difference.inDays == 1) {
       return "Yesterday";
     } else if (difference.inDays < 7) {
+      // Show weekday
       final weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
       return weekdays[time.weekday - 1];
     } else {
