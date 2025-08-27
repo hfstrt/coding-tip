@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 Widget commentBottomSheet(context){
   return FractionallySizedBox(
-    heightFactor: 0.75, // ✅ 75% of screen height
+    heightFactor: 0.75,
     child: GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Container(

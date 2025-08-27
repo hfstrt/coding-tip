@@ -4,7 +4,6 @@ import 'package:coding_tip/features/post/controller/make_post_controller.dart';
 import 'package:coding_tip/features/post/widgets/image_view.dart';
 import 'package:coding_tip/features/post/widgets/text_style_dropdown.dart';
 import 'package:coding_tip/themes/app_theme.dart';
-import 'package:coding_tip/utils/select_file.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
