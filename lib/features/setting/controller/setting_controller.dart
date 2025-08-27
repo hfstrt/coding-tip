@@ -1,5 +1,6 @@
 
 
+import 'package:coding_tip/features/auth/controller/auth_controller.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app_importer.dart';
@@ -47,8 +48,7 @@ class SettingsController extends GetxController {
           ElevatedButton(
             onPressed: () {
               Get.back();
-              // Handle logout logic here
-              SnackBarHelper.showMessage('Success', 'Logged out successfully');
+              AuthController.instance.logout();
             },
             child: const Text('Logout'),
           ),
@@ -70,7 +70,7 @@ class SettingsController extends GetxController {
           ElevatedButton(
             onPressed: () {
               Get.back();
-              SnackBarHelper.showMessage('Success', 'Cache cleared successfully');
+              AuthController.instance.deleteAccount();
             },
             child: const Text('Clear'),
           ),
